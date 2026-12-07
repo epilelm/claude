@@ -6,6 +6,8 @@ My Claude Code skills.
 
 - `skills/init-task` — start work on a Jira ticket: cut a branch from a fresh
   `origin/main`, fetch the ticket, name the branch after it and summarise it.
+- `skills/library-bug-fix` — before fixing a bug inside a third-party library,
+  look for the same bug upstream and cite the link in the MR and patch notes.
 
 ## Using a skill in a project
 
