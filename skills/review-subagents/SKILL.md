@@ -81,10 +81,18 @@ Ask each reviewer to return a list of findings. Each finding has:
 - **Where** — file and line.
 - **What** — the defect, in one or two sentences.
 - **Failure scenario** — concrete steps: "do X, then Y, and Z happens".
-- **Severity** — high (crash, data loss, broken main flow), medium (wrong
-  behaviour in a real case), low (minor or unlikely).
+- **Impact** — what the user or the business loses if this ships, in one
+  sentence, plus a level: high (crash, data loss, broken main flow), medium
+  (wrong behaviour in a real case), low (minor, cosmetic or unlikely).
+- **Effort to fix** — small (a few lines, one file), medium (several files or
+  needs new tests), large (a redesign, a native or patch change, or needs
+  device testing on both platforms), with a short note on what the fix
+  involves.
 - **Confidence** — confirmed (traced in the code or reproduced in a test) or
   suspected.
+
+Reviewers don't set priority — that needs all findings side by side, so you
+set it in step 4.
 
 An empty list is a valid answer. Tell them so — padding with weak findings is
 worse than reporting nothing.
@@ -98,14 +106,29 @@ Reviewers can be confidently wrong. For each finding:
   handles it, the path can't be reached, or it misreads the code.
 - Merge duplicates found by more than one reviewer, and note that several
   found it — that is a useful signal.
-- Lower the severity if the reviewer overstated it.
+- Correct the impact or effort if the reviewer got it wrong.
+- **Set the priority** from the impact, how likely the scenario is, and the
+  effort:
+  - **P1 — fix before merge.** High impact and likely, or any data loss or
+    crash in a main flow.
+  - **P2 — should fix.** Real wrong behaviour that users will meet, or a high
+    impact that is unlikely. Fix in this MR if the effort is small.
+  - **P3 — can wait.** Low impact or rare. Fine as a follow-up ticket.
 
 Do not report a finding you have not checked.
 
 ## 5. Report
 
-- Confirmed findings, worst first. For each: file and line, what is wrong,
-  the failure scenario, severity, and which reviewer found it.
+- Start with a summary table of the confirmed findings, sorted by priority
+  (P1 first), then by smallest effort within each priority:
+
+  | # | Priority | Impact | Effort | Finding |
+  |---|----------|--------|--------|---------|
+  | 1 | P1 | High | Small | Playlist keeps playing after delete |
+
+- Then, for each finding: file and line, what is wrong, the failure scenario,
+  priority, impact (level and sentence), effort to fix (size and what the fix
+  involves), and which reviewer found it.
 - Write in plain language, the way commit messages are written in this repo.
 - After the list, a short line on what was dropped and why, for example
   "Dropped 4: two already handled by the guard in X, two unreachable".
