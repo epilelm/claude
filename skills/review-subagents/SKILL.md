@@ -122,9 +122,12 @@ Do not report a finding you have not checked.
 - Start with a summary table of the confirmed findings, sorted by priority
   (P1 first), then by smallest effort within each priority:
 
-  | # | Priority | Impact | Effort | Finding |
-  |---|----------|--------|--------|---------|
-  | 1 | P1 | High | Small | Playlist keeps playing after delete |
+  | # | Priority | Impact | Effort | Found by | Finding |
+  |---|----------|--------|--------|----------|---------|
+  | 1 | P1 | High | Small | Adversarial, Edge cases | Playlist keeps playing after delete |
+
+  "Found by" names every reviewer that reported the issue: Adversarial,
+  Regression or Edge cases.
 
 - Then, for each finding: file and line, what is wrong, the failure scenario,
   priority, impact (level and sentence), effort to fix (size and what the fix
@@ -133,6 +136,21 @@ Do not report a finding you have not checked.
 - After the list, a short line on what was dropped and why, for example
   "Dropped 4: two already handled by the guard in X, two unreachable".
 - If nothing survived, say so plainly.
+- End with a **usage table**, one row per reviewer and a total:
+
+  | Reviewer | Tokens | Tool uses | Time | Reported | Kept |
+  |----------|--------|-----------|------|----------|------|
+  | Adversarial | 48,210 | 31 | 2m 10s | 5 | 2 |
+  | Regression | … | … | … | … | … |
+  | Edge cases | … | … | … | … | … |
+  | **Total** | … | … | … | … | … |
+
+  Take tokens, tool uses and time from the usage figures the Agent tool
+  returns with each reviewer's result. "Reported" is how many findings the
+  reviewer sent back; "Kept" is how many survived your check. If a figure
+  wasn't returned, write "not reported" — never estimate it. This table
+  covers the three reviewers only, not your own verification work; say so
+  under the table.
 
 Then ask which findings to fix. **Do not change any code** until the user
 says which.
